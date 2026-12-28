@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f6a8b5">
+<title>Sugarfly Cookie Run</title>
+<link rel="icon" href="data:,">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+:root{--ink:#4b3049;--pink:#ff7897;--cream:#fff8e9;--mint:#83dfbd;--gold:#ffcf61}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#ffd8cf;color:var(--ink);font-family:'Nunito',system-ui,sans-serif;touch-action:none}button{font:inherit;color:inherit}#game{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#8edaf1 0%,#d7f4e7 56%,#f8c7aa 100%);isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.sky-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#fff5cb66,transparent 52%);z-index:1}.hud{position:absolute;inset:0;z-index:3;pointer-events:none;padding:calc(16px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:space-between}.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 9px;border-radius:20px;background:#fff9e9e8;border:2px solid #fff;box-shadow:0 5px 0 #c87f8c55;transform:rotate(-2deg)}.brand-icon{width:39px;height:39px;border-radius:50%;background:#c77a46;border:3px solid #8e4e3a;position:relative;box-shadow:inset 0 0 0 3px #e8ad6b}.brand-icon:before{content:'·  ·';position:absolute;left:8px;top:3px;color:#693f36;font-size:19px;letter-spacing:5px}.brand-icon:after{content:'';position:absolute;left:15px;top:23px;width:10px;height:4px;border-bottom:2px solid #693f36;border-radius:50%}.brand-copy{line-height:.98}.brand-copy strong{display:block;font:800 17px 'Baloo 2',sans-serif;letter-spacing:.3px}.brand-copy small{font-size:9px;font-weight:900;letter-spacing:2px;color:#d47b80}.stats{display:flex;gap:9px}.pill{min-width:94px;padding:8px 13px;background:#fff9e9ed;border:2px solid white;border-radius:17px;box-shadow:0 5px 0 #c87f8c55;text-align:center}.pill span{font-size:9px;display:block;font-weight:900;letter-spacing:1.6px;color:#b78481}.pill strong{font:800 22px 'Baloo 2';line-height:1}.coin-symbol{color:#e9a824}.run-hint{position:absolute;top:94px;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #fff9;border-radius:20px;background:#533d4a4d;color:white;padding:7px 14px;font-size:11px;font-weight:900;letter-spacing:.6px;text-shadow:0 1px 3px #553c48}.bottom-ui{display:flex;align-items:flex-end;justify-content:space-between}.combo{padding:9px 13px;border:2px solid #fff;border-radius:16px;background:#fff9e9e8;box-shadow:0 4px 0 #c87f8c55;opacity:0;transform:translateY(7px);transition:.2s}.combo.show{opacity:1;transform:none}.combo b{color:#e87188}.combo small{display:block;font-size:9px;letter-spacing:1px;font-weight:900;color:#b78481}.controls{display:flex;gap:9px;pointer-events:auto}.ctrl{width:51px;height:51px;border:2px solid #fff;border-radius:17px;background:#fff9e9dc;box-shadow:0 5px 0 #b7768060;font-size:22px;font-weight:900;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.ctrl:active{transform:translateY(3px);box-shadow:0 2px 0 #b7768060}.ctrl.jump{background:#ffdf84}.ctrl.slide{background:#b4f1d8}.sound{pointer-events:auto;width:42px;height:42px;border:2px solid #fff;border-radius:15px;background:#fff9e9df;font-size:17px;box-shadow:0 4px 0 #b7768060;cursor:pointer;margin-left:8px}.overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#533e4a32;backdrop-filter:blur(3px);transition:opacity .25s,visibility .25s}.overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}.card{width:min(440px,92vw);text-align:center;position:relative;padding:28px 30px 26px;background:#fff8e9;border:4px solid white;border-radius:32px;box-shadow:0 12px 0 #bd788477,0 20px 70px #784c6944;animation:bop .65s ease both}.card:before,.card:after{content:'✦';position:absolute;color:#ffbf56;font-size:24px}.card:before{left:16px;top:22px}.card:after{right:19px;top:40px;color:#f68aa2}@keyframes bop{from{transform:translateY(18px) scale(.96);opacity:.2}to{transform:none;opacity:1}}.cookie-hero{font-size:59px;line-height:1;margin:0 auto 2px;filter:drop-shadow(0 5px 0 #eab38b);animation:float 2s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px) rotate(5deg)}}.eyebrow{font-weight:900;font-size:10px;letter-spacing:3px;color:#d88189;margin:9px 0 0}.card h1{font:800 clamp(34px,8vw,48px)/.93 'Baloo 2',sans-serif;margin:7px 0 8px;color:#573a53;letter-spacing:-1px}.card h1 em{font-style:normal;color:#ef788d}.card p{max-width:330px;margin:10px auto 16px;font-weight:800;font-size:14px;line-height:1.5;color:#866776}.tiprow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0 20px}.tip{border-radius:11px;background:#f6e8d9;padding:7px 10px;font-size:10px;font-weight:900;color:#745767}.tip b{color:#dd7188}.primary{border:0;border-radius:18px;padding:12px 30px;background:linear-gradient(180deg,#ff8da5,#f16f8a);color:white;font:800 20px 'Baloo 2';letter-spacing:.5px;box-shadow:0 5px 0 #c75572,0 8px 18px #ee759455;cursor:pointer;transition:transform .12s}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #c75572}.record{margin-top:13px;font-size:11px;font-weight:900;color:#ad8b96}.pause-card{width:min(350px,90vw);padding:30px}.pause-card .cookie-hero{font-size:48px}.score-big{font:800 38px 'Baloo 2';color:#ed7890;margin:6px}.control-note{display:none}
+@media(max-width:600px){.hud{padding-left:12px;padding-right:12px}.brand{gap:7px;padding:6px 10px 6px 7px}.brand-icon{width:33px;height:33px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:8px}.pill{min-width:69px;padding:7px 8px}.pill strong{font-size:19px}.pill span{font-size:8px}.stats{gap:6px}.run-hint{top:82px;font-size:9px;padding:6px 11px}.ctrl{width:46px;height:46px;border-radius:15px}.sound{width:38px;height:38px}.card{padding:24px 20px 22px}.card p{font-size:13px}.tiprow{margin:12px 0 17px}}
+@media(max-height:620px){.card{padding:18px 22px}.cookie-hero{font-size:46px}.card h1{font-size:36px}.card p{margin:6px auto 10px}.tiprow{margin:9px 0 12px}.run-hint{top:75px}}
+</style>
+</head>
+<body>
+<main id="game" aria-label="Sugarfly Cookie Run game">
+<canvas id="scene"></canvas><div class="sky-glow"></div>
+<div class="hud">
+ <div class="topbar">
+  <div class="brand"><div class="brand-icon"></div><div class="brand-copy"><strong>Sugarfly Run</strong><small>COOKIE EXPRESS</small></div></div>
+  <div class="stats"><div class="pill"><span>DISTANCE</span><strong id="distance">0 m</strong></div><div class="pill"><span><i class="coin-symbol">●</i> COOKIES</span><strong id="cookies">0</strong></div><button class="sound" id="sound" aria-label="Toggle sound">♫</button><button class="sound" id="pause" aria-label="Pause game">Ⅱ</button></div>
+ </div>
+ <div class="run-hint" id="hint">← → SWITCH LANE &nbsp;·&nbsp; ↑ JUMP &nbsp;·&nbsp; ↓ SLIDE</div>
+ <div class="bottom-ui"><div class="combo" id="combo"><b id="comboNum">×2</b><small>COOKIE STREAK</small></div><div class="controls"><button class="ctrl" data-action="left" aria-label="Move left">‹</button><button class="ctrl jump" data-action="jump" aria-label="Jump">↑</button><button class="ctrl slide" data-action="slide" aria-label="Slide">↓</button><button class="ctrl" data-action="right" aria-label="Move right">›</button></div></div>
+</div>
+<div class="overlay" id="start"><section class="card"><div class="cookie-hero">🍪</div><div class="eyebrow">A SWEET LITTLE ENDLESS RUNNER</div><h1>Sugarfly<br><em>Cookie Run!</em></h1><p>Dash through the candy-colored city, dodge the bakery trains and scoop up every cookie you can!</p><div class="tiprow"><div class="tip"><b>← →</b> CHANGE LANES</div><div class="tip"><b>↑</b> JUMP</div><div class="tip"><b>↓</b> SLIDE</div></div><button class="primary" id="startBtn">LET'S ROLL!</button><div class="record">BEST RUN &nbsp;·&nbsp; <span id="bestStart">0</span> m</div></section></div>
+<div class="overlay hidden" id="pauseOverlay"><section class="card pause-card"><div class="cookie-hero">⏸️</div><div class="eyebrow">TAKE A BREATHER</div><h1>Paused!</h1><p>Your cookie adventure is waiting.</p><button class="primary" id="resumeBtn">KEEP RUNNING</button></section></div>
+<div class="overlay hidden" id="over"><section class="card"><div class="cookie-hero">💫</div><div class="eyebrow">THAT WAS ONE SWEET RUN</div><h1>Oopsie!</h1><p>The bakery express caught up with you.</p><div class="score-big" id="finalScore">0 m</div><div class="tiprow"><div class="tip">🍪 <b id="finalCookies">0</b> cookies collected</div><div class="tip">🏆 BEST <b id="bestFinal">0</b> m</div></div><button class="primary" id="againBtn">RUN IT BACK!</button></section></div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);let W=0,H=0,dpr=1;
+let state='ready',lane=1,playerX=1,jump=0,slide=0,world=0,speed=23,distance=0,cookies=0,objects=[],spawnIn=1.5,streak=0,streakTime=0,best=+(localStorage.getItem('sugarflyBest')||0),last=0,anim=0,shake=0,soundOn=false,audio;
+$('bestStart').textContent=best;$('bestFinal').textContent=best;
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function lerp(a,b,t){return a+(b-a)*t}function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+const horizon=()=>H*.39;
+function laneX(l,z){let t=clamp(1-z/95,0,1);let cx=W/2,spread=lerp(W*.055,W*.26,t);return cx+(l-1)*spread}
+function project(z){let t=clamp(1-z/95,0,1);return {t,y:lerp(horizon(),H*.88,t),scale:lerp(.11,1.05,t)}}
+function drawCloud(x,y,s){ctx.fillStyle='#fff9e4';ctx.beginPath();ctx.ellipse(x,y,s*1.1,s*.38,0,0,Math.PI*2);ctx.ellipse(x-s*.45,y+s*.02,s*.5,s*.33,0,0,Math.PI*2);ctx.ellipse(x+s*.36,y-s*.11,s*.49,s*.42,0,0,Math.PI*2);ctx.fill()}
+function drawBackground(dt){let hy=horizon();let sky=ctx.createLinearGradient(0,0,0,hy+40);sky.addColorStop(0,'#83d7ef');sky.addColorStop(1,'#e1f4d4');ctx.fillStyle=sky;ctx.fillRect(0,0,W,hy+20);
+ // soft sun & drifting candy clouds
+ ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(W*.77,H*.16,Math.min(W,H)*.085,0,7);ctx.fill();
+ for(let i=0;i<5;i++){let x=((i*W*.27+world*(2+i%2)*.08)%(W+180))-80;drawCloud(x,H*(.13+(i%3)*.07),Math.min(W,H)*(.047+(i%2)*.012))}
+ // far skyline
+ ctx.fillStyle='#b8d7ce';for(let i=0;i<14;i++){let bw=W/11, x=((i*W/10-world*.16)%(W+bw))-bw/2;let bh=H*(.07+(Math.sin(i*12.3)*.5+.5)*.11);ctx.fillRect(x,hy-bh,bw*.78,bh);ctx.fillStyle=i%2?'#f8d5c1':'#d7e5cd';for(let wy=hy-bh+12;wy<hy-4;wy+=14)for(let wx=x+7;wx<x+bw*.7;wx+=13)ctx.fillRect(wx,wy,5,6);ctx.fillStyle='#b8d7ce'}
+ // candy town buildings closer
+ for(let i=0;i<9;i++){let bw=W/7,x=((i*W/6.5-world*.34)%(W+bw))-bw/2;let bh=H*(.11+(Math.sin(i*6.2)*.5+.5)*.12);ctx.fillStyle=['#f5a8a4','#f2ca8b','#9bd4c2','#c0b5db'][i%4];ctx.fillRect(x,hy-bh,bw*.72,bh);ctx.fillStyle='#fff2d6';ctx.fillRect(x-4,hy-bh-7,bw*.72+8,8);for(let wy=hy-bh+15;wy<hy-10;wy+=21)for(let wx=x+9;wx<x+bw*.65;wx+=20){ctx.fillStyle='#fff0c8';rounded(wx,wy,10,12,4);ctx.fill()}}
+ // ground beyond tracks
+ ctx.fillStyle='#d5b68f';ctx.fillRect(0,hy,W,H-hy);
+ // railway bed trapezoid
+ ctx.fillStyle='#b89475';ctx.beginPath();ctx.moveTo(W*.42,hy);ctx.lineTo(W*.58,hy);ctx.lineTo(W*1.14,H);ctx.lineTo(-W*.14,H);ctx.fill();
+ ctx.fillStyle='#d7bd99';ctx.beginPath();ctx.moveTo(W*.445,hy);ctx.lineTo(W*.555,hy);ctx.lineTo(W*.92,H);ctx.lineTo(W*.08,H);ctx.fill();
+ // track sleepers scrolling toward camera
+ let offset=(world*1.8)%1;for(let i=0;i<17;i++){let t=(i+offset)/17;let y=lerp(hy,H,t*t);let half=lerp(W*.052,W*.53,t);let thick=lerp(1,13,t);ctx.fillStyle=i%2?'#8f6e60':'#a47d69';ctx.fillRect(W/2-half,y,half*2,thick)}
+ // rails three paths
+ for(let l=0;l<3;l++){let xc0=W/2+(l-1)*W*.018,xc1=W/2+(l-1)*W*.26;ctx.strokeStyle='#e7e0ca';ctx.lineWidth=lerp(1,7,.6);ctx.beginPath();ctx.moveTo(xc0,hy);ctx.lineTo(xc1,H+15);ctx.stroke();ctx.strokeStyle='#877e79';ctx.lineWidth=lerp(.5,2,.6);ctx.beginPath();ctx.moveTo(xc0+2,hy);ctx.lineTo(xc1+2,H+15);ctx.stroke()}
+ // track-side candy poles / lamps
+ for(let i=0;i<7;i++){let t=((i/7+world*.022)%1),z=1-t;let y=lerp(hy,H*.83,t*t),scale=lerp(.13,.8,t),side=i%2?1:-1,x=W/2+side*(W*.13+t*W*.48);ctx.fillStyle='#c98577';ctx.fillRect(x-3*scale,y-54*scale,6*scale,54*scale);ctx.fillStyle='#ffdf86';ctx.beginPath();ctx.arc(x,y-57*scale,9*scale,0,7);ctx.fill();ctx.strokeStyle='#fff0c4';ctx.lineWidth=2*scale;ctx.stroke()}
+}
+function drawCookie(x,y,r,spin=0){ctx.save();ctx.translate(x,y);ctx.rotate(spin);ctx.shadowColor='#91533355';ctx.shadowBlur=r*.24;ctx.shadowOffsetY=r*.12;ctx.fillStyle='#b66a3d';ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#e3a460';ctx.lineWidth=Math.max(1,r*.14);ctx.stroke();for(const [dx,dy,rr] of [[-.35,-.3,.12],[.32,-.35,.105],[-.27,.28,.11],[.31,.25,.13],[.02,.04,.09]]){ctx.fillStyle='#5e382d';ctx.beginPath();ctx.arc(dx*r,dy*r,rr*r,0,7);ctx.fill()}ctx.restore()}
+function drawObj(o){let p=project(o.z);if(p.t<0||o.z>100)return;let x=laneX(o.lane,o.z),y=p.y,s=p.scale;
+ if(o.type==='cookie'){let r=15*s;ctx.save();ctx.shadowColor='#ffce67';ctx.shadowBlur=14*s;drawCookie(x,y-r*.35,r,anim*.6+o.seed);ctx.restore();return}
+ if(o.type==='hurdle'){let w=38*s,h=26*s;ctx.fillStyle='#b86c55';rounded(x-w/2,y-h,w,h,7*s);ctx.fill();ctx.fillStyle='#f8c67b';for(let i=-1;i<=1;i++)ctx.fillRect(x+i*w*.28-3*s,y-h+5*s,6*s,h-8*s);ctx.fillStyle='#fff1cf';ctx.fillRect(x-w/2,y-h,w,5*s)}
+ if(o.type==='barrier'){let w=61*s,h=73*s;ctx.fillStyle='#905d76';ctx.fillRect(x-w/2,y-h,w,8*s);ctx.fillRect(x-w/2+4*s,y-h,8*s,h);ctx.fillRect(x+w/2-12*s,y-h,8*s,h);ctx.fillStyle='#ffb7a9';ctx.fillRect(x-w/2+12*s,y-h+12*s,w-24*s,8*s);ctx.fillStyle='#f6d990';ctx.fillRect(x-w/2+12*s,y-h+36*s,w-24*s,8*s)}
+ if(o.type==='train'){let w=68*s,h=108*s;ctx.fillStyle='#6b9f9e';rounded(x-w/2,y-h,w,h,11*s);ctx.fill();ctx.fillStyle='#fff1d2';rounded(x-w*.37,y-h*.78,w*.74,h*.28,8*s);ctx.fill();ctx.fillStyle='#83c7c0';for(let i=0;i<2;i++){rounded(x-w*.3+i*w*.34,y-h*.73,w*.25,h*.17,4*s);ctx.fill()}ctx.fillStyle='#f6c469';ctx.fillRect(x-w*.36,y-h*.35,w*.72,6*s);ctx.fillStyle='#ffde81';ctx.beginPath();ctx.arc(x-w*.3,y-9*s,5*s,0,7);ctx.arc(x+w*.3,y-9*s,5*s,0,7);ctx.fill()}
+}
+function drawRunner(){let x=laneX(playerX,0)+ (Math.random()-.5)*shake,y=H*.81;let s=Math.min(W/450, H/620,1.2);if(W<600)s=Math.min(1,W/400);let j=jump; y-=j*88*s;
+ // shadow
+ ctx.fillStyle='#57495d31';ctx.beginPath();ctx.ellipse(x,H*.825,28*s*(1-j*.4),8*s*(1-j*.4),0,0,7);ctx.fill();
+ ctx.save();ctx.translate(x,y);if(slide>0){ctx.rotate(.12);ctx.translate(3*s,17*s)}
+ // legs / sneakers
+ if(slide<=0){let run=Math.sin(anim*13)*6*s;ctx.strokeStyle='#493e55';ctx.lineWidth=9*s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8*s,18*s);ctx.lineTo(-11*s+run,39*s);ctx.moveTo(8*s,18*s);ctx.lineTo(11*s-run,38*s);ctx.stroke();ctx.fillStyle='#fb7890';rounded(-24*s+run,34*s,22*s,10*s,5*s);ctx.fill();rounded(2*s-run,34*s,22*s,10*s,5*s);ctx.fill()}
+ else{ctx.strokeStyle='#493e55';ctx.lineWidth=9*s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-10*s,10*s);ctx.lineTo(-27*s,22*s);ctx.moveTo(8*s,12*s);ctx.lineTo(26*s,21*s);ctx.stroke();ctx.fillStyle='#fb7890';rounded(-34*s,18*s,20*s,9*s,5*s);ctx.fill();rounded(17*s,17*s,20*s,9*s,5*s);ctx.fill()}
+ // backpack
+ ctx.fillStyle='#6bb8a4';rounded(13*s,-23*s,16*s,28*s,7*s);ctx.fill();ctx.fillStyle='#f4bb5e';rounded(15*s,-18*s,12*s,8*s,4*s);ctx.fill();
+ // arms
+ ctx.strokeStyle='#efb17f';ctx.lineWidth=8*s;ctx.lineCap='round';let arm=Math.sin(anim*13)*4*s;ctx.beginPath();ctx.moveTo(-15*s,-11*s);ctx.lineTo(-26*s,-2*s+arm);ctx.moveTo(15*s,-11*s);ctx.lineTo(26*s,-5*s-arm);ctx.stroke();
+ // hoodie body
+ ctx.fillStyle='#ec718b';rounded(-17*s,-27*s,34*s,42*s,12*s);ctx.fill();ctx.fillStyle='#ffe4a0';ctx.beginPath();ctx.arc(0,-14*s,4*s,0,7);ctx.fill();ctx.strokeStyle='#ffb0ac';ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(-5*s,-24*s);ctx.lineTo(0,-18*s);ctx.lineTo(5*s,-24*s);ctx.stroke();
+ // head
+ ctx.fillStyle='#f4c18c';ctx.beginPath();ctx.arc(0,-42*s,20*s,0,7);ctx.fill();ctx.fillStyle='#553d4b';ctx.beginPath();ctx.arc(-1*s,-49*s,19*s,Math.PI,Math.PI*2);ctx.lineTo(18*s,-40*s);ctx.quadraticCurveTo(8*s,-48*s,-1*s,-43*s);ctx.fill();ctx.fillStyle='#553d4b';ctx.beginPath();ctx.arc(-7*s,-41*s,2*s,0,7);ctx.arc(6*s,-41*s,2*s,0,7);ctx.fill();ctx.strokeStyle='#b75864';ctx.lineWidth=1.7*s;ctx.beginPath();ctx.arc(0,-36*s,4*s,.2,Math.PI-.2);ctx.stroke();
+ // cookie badge
+ drawCookie(-.5*s,-13*s,5*s,0);
+ ctx.restore()}
+function drawWorld(dt){ctx.clearRect(0,0,W,H);drawBackground(dt);for(const o of objects.slice().sort((a,b)=>b.z-a.z))drawObj(o);drawRunner();if(shake>0)shake=Math.max(0,shake-dt*20)}
+function addObj(type,laneNum,z=92){objects.push({type,lane:laneNum,z,seed:Math.random()*6})}
+function spawn(){let r=Math.random(),l=Math.floor(Math.random()*3);if(r<.43){addObj('cookie',l,94);if(Math.random()<.42)addObj('cookie',(l+1+Math.floor(Math.random()*2))%3,104)}else if(r<.67)addObj('hurdle',l,95);else if(r<.84)addObj('barrier',l,95);else addObj('train',l,98);spawnIn=Math.max(.56,1.35-(speed-23)*.018)+Math.random()*.42}
+function startGame(){state='playing';lane=1;playerX=1;jump=slide=0;world=0;speed=23;distance=0;cookies=0;objects=[];spawnIn=.5;streak=0;streakTime=0;last=performance.now();$('start').classList.add('hidden');$('over').classList.add('hidden');$('pauseOverlay').classList.add('hidden');$('hint').style.opacity='.92';$('cookies').textContent='0';$('distance').textContent='0 m';soundOn&&tone(660,.1)}
+function endGame(){if(state!=='playing')return;state='over';shake=9;best=Math.max(best,Math.floor(distance));localStorage.setItem('sugarflyBest',best);$('finalScore').textContent=Math.floor(distance)+' m';$('finalCookies').textContent=cookies;$('bestFinal').textContent=best;$('over').classList.remove('hidden');$('hint').style.opacity='0';soundOn&&tone(150,.3)}
+function act(a){if(state!=='playing')return;if(a==='left')lane=Math.max(0,lane-1);if(a==='right')lane=Math.min(2,lane+1);if(a==='jump'&&jump===0&&slide<=0)jump=1;if(a==='slide'&&jump<.25)slide=.65}
+function togglePause(){if(state==='playing'){state='paused';$('pauseOverlay').classList.remove('hidden')}else if(state==='paused'){state='playing';$('pauseOverlay').classList.add('hidden');last=performance.now()}}
+function tone(freq,duration){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+function update(dt){anim+=dt;world+=speed*dt;distance+=speed*dt*.19;speed=Math.min(37,23+distance*.013);playerX=lerp(playerX,lane,Math.min(1,dt*12));jump=Math.max(0,jump-dt*1.45);slide=Math.max(0,slide-dt);spawnIn-=dt;if(spawnIn<=0)spawn();
+ for(const o of objects){o.z-=speed*dt;if(o.z<8&&o.z>-speed*dt*1.4){if(o.type==='cookie'){if(Math.abs(o.lane-playerX)<.43){cookies++;streak++;streakTime=2.2;tone(700+Math.min(streak,8)*40,.07);o.z=-100}else continue}else if(Math.abs(o.lane-playerX)<.46){let safe=o.type==='hurdle'?jump>.36:o.type==='barrier'?slide>0:false;if(!safe){endGame();return}}}}
+ objects=objects.filter(o=>o.z>-3);if(streakTime>0)streakTime-=dt;else streak=0;
+ $('distance').textContent=Math.floor(distance)+' m';$('cookies').textContent=cookies;$('comboNum').textContent='×'+Math.min(9,Math.max(2,streak));$('combo').classList.toggle('show',streak>1&&streakTime>0);
+}
+function frame(now){let dt=Math.min(.034,(now-last)/1000||0);last=now;if(state==='playing')update(dt);else if(state==='ready'||state==='over'){anim+=dt;world+=dt*3}drawWorld(dt);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+$('startBtn').onclick=startGame;$('againBtn').onclick=startGame;$('resumeBtn').onclick=togglePause;$('pause').onclick=togglePause;
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫':'♩';if(soundOn)tone(550,.08)};
+document.querySelectorAll('[data-action]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();act(b.dataset.action)})});
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')act('left');if(k==='arrowright'||k==='d')act('right');if(k==='arrowup'||k==='w'||k===' ')act('jump');if(k==='arrowdown'||k==='s')act('slide');if(k==='escape'||k==='p')togglePause();if((k==='enter')&&(state==='ready'||state==='over'))startGame()});
+let touchStart=null;canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchStart={x:e.clientX,y:e.clientY}});canvas.addEventListener('pointerup',e=>{if(!touchStart)return;let dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;touchStart=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;if(Math.abs(dx)>Math.abs(dy))act(dx<0?'left':'right');else act(dy<0?'jump':'slide')});
+})();
+</script>
+</body>
+</html>
